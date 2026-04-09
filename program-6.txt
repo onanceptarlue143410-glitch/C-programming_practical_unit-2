@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 5
+
+// Structure definition
+struct Student {
+    int id;
+    char name[50];
+    int joinYear;
+};
+
+// Function to print students who joined in 2019
+void printStudents2019(struct Student s[], int n) {
+    int found = 0;
+
+    printf("\nStudents who joined in 2019:\n");
+
+    for (int i = 0; i < n; i++) {
+        if (s[i].joinYear == 2019) {
+            printf("ID: %d\n", s[i].id);
+            printf("Name: %s\n", s[i].name);
+            printf("Join Year: %d\n\n", s[i].joinYear);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("No students found who joined in 2019.\n");
+    }
+}
+
+int main() {
+    struct Student students[SIZE] = {
+        {1, "Alice", 2019},
+        {2, "Bob", 2020},
+        {3, "Charlie", 2019},
+        {4, "David", 2018},
+        {5, "Eva", 2021}
+    };
+
+    printStudents2019(students, SIZE);
+
+    return 0;
+}

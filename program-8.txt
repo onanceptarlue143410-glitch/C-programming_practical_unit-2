@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+struct StructExample {
+    int i;
+    float f;
+    char c;
+};
+
+union UnionExample {
+    int i;
+    float f;
+    char c;
+};
+
+int main() {
+    struct StructExample s;
+    union UnionExample u;
+
+    printf("Size of structure: %lu\n", sizeof(s));
+    printf("Size of union: %lu\n", sizeof(u));
+
+    s.i = 10;
+    s.f = 20.5;
+    s.c = 'A';
+
+    u.i = 10;
+    u.f = 20.5; // overwrites previous value
+    u.c = 'A';  // overwrites again
+
+    printf("\nStructure values:\n");
+    printf("i = %d, f = %.2f, c = %c\n", s.i, s.f, s.c);
+
+    printf("\nUnion value (last assigned):\n");
+    printf("c = %c\n", u.c);
+
+    return 0;
+}
